@@ -1,0 +1,73 @@
+% Russian user manual template for pdfLaTeX.
+% Replace every <...>. Pictures: ru/NN-name.png next to this file (made by the e2e scenarios).
+% Build twice (table of contents):  pdflatex -interaction=nonstopmode -halt-on-error <file>.tex
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{paratype,microtype,geometry,graphicx,float,caption,setspace,xcolor,enumitem,calc,fancyhdr,indentfirst,tocloft,eso-pic,tikz,xurl}
+\usepackage[framemethod=tikz]{mdframed}
+\usepackage[unicode=true,pdfencoding=auto,psdextra,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\geometry{margin=2.2cm}
+\setstretch{1.15}
+\setlength{\headheight}{20pt}\setlength{\headsep}{14pt}
+\setlist[itemize]{leftmargin=2.5em,itemsep=.1em}
+\setlist[enumerate]{leftmargin=2.5em,itemsep=.15em}
+\emergencystretch=2em
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily <System name>}\fancyhead[R]{\small\sffamily <Organization>}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+
+\newmdenv[skipabove=7pt,skipbelow=9pt,linecolor=black!45,linewidth=.8pt,backgroundcolor=white,roundcorner=5pt,innerleftmargin=8pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{tipbox}
+\newmdenv[skipabove=7pt,skipbelow=9pt,linecolor=orange!70!black,linewidth=.8pt,backgroundcolor=orange!5,roundcorner=5pt,innerleftmargin=8pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{warnbox}
+\newcommand{\important}[1]{\begin{warnbox}\textbf{Важно.} #1\end{warnbox}}
+\newcommand{\tip}[1]{\begin{tipbox}\textbf{Совет.} #1\end{tipbox}}
+\newcommand{\ui}[1]{\textbf{«#1»}}
+% \screen{Caption}{ru/NN-name.png}{Note}: the picture, or a placeholder box while the file does not exist yet.
+\newcommand{\screen}[3]{\begin{figure}[H]\centering\IfFileExists{#2}{\includegraphics[width=.92\textwidth,height=.40\textheight,keepaspectratio]{#2}}{\fcolorbox{black!35}{black!3}{\parbox[c][36mm][c]{.80\textwidth}{\centering\sffamily\small Место для снимка экрана\\[3pt]\textbf{#1}\\[3pt]\footnotesize\nolinkurl{#2}}}}\caption{#1}\end{figure}\vspace{-7pt}\begin{tipbox}\footnotesize\sffamily #3\end{tipbox}}
+
+\begin{document}
+\thispagestyle{empty}
+\vspace*{.28\textheight}
+\begin{center}
+{\Large\bfseries <Руководство пользователя системы ...>\\[.6em]<(подзаголовок: для кого и о чём)>}\\[1.6em]
+\textbf{Организация:} <...>\\
+\textbf{Поддержка:} \href{mailto:<email>}{<email>}
+\end{center}
+\vspace{.8cm}
+<Абзац: для кого инструкция, что делает система, что нужно для работы.>
+\vfill\begin{center}<Город>, <год>~г.\end{center}
+\newpage
+\tableofcontents\newpage
+
+\section{Назначение и основные понятия}
+\begin{itemize}
+\item \textbf{<Термин>} — <определение словами пользователя>.
+\end{itemize}
+\important{<Главное ограничение или последствие>}
+
+\section{Краткий порядок действий}
+\begin{enumerate}
+\item Откройте <адрес> и войдите под учётной записью домена.
+\item <...>
+\end{enumerate}
+
+\section{Вход в систему}
+\screen{Окно входа}{ru/01-login.png}{<Что видно и что сделать.>}
+
+% One section per task; the screenshot right after the step it shows.
+
+\section{Роли и права доступа}
+\begin{itemize}
+\item \textbf{<Роль>} — <что может>.
+\end{itemize}
+
+\section{Возможные проблемы}
+\begin{itemize}
+\item \textbf{<Симптом>.} <Что сделать.>
+\end{itemize}
+
+\section{Поддержка}
+<Контакты из настроек приложения.>
+\end{document}
